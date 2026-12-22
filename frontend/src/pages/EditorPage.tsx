@@ -86,7 +86,7 @@ export default function EditorPage() {
               />
             )}
 
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+            <div className="my-6 flex items-center justify-between border-t border-slate-100 pt-4 md:mb-0">
               <button type="button" disabled={step === 1} onClick={() => setStep((s) => Math.max(1, s - 1))} className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#6B7280] disabled:opacity-40">
                 <ChevronLeftIcon className="h-4 w-4" /> Anterior
               </button>
