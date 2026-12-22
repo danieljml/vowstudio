@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--vs-bg);
+  color: var(--vs-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@keyframes gentleBreath {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes vsBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%, 97% { transform: scaleY(0.12); }
+}
+@keyframes floatHeart {
+  0% { transform: translateY(8px) scale(0.75); opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.85; }
+  100% { transform: translateY(-54px) scale(1.1); opacity: 0; }
+}
+@keyframes swayBouquet {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+@keyframes swayCoupleLeft {
+  0%, 100% { transform: translateX(0px) translateY(0px) rotate(-1.8deg); }
+  25% { transform: translateX(3px) translateY(-5px) rotate(1.4deg); }
+  50% { transform: translateX(6px) translateY(0px) rotate(2deg); }
+  75% { transform: translateX(3px) translateY(-5px) rotate(-1deg); }
+}
+@keyframes swayCoupleRight {
+  0%, 100% { transform: translateX(0px) translateY(0px) rotate(1.8deg); }
+  25% { transform: translateX(-3px) translateY(-5px) rotate(-1.4deg); }
+  50% { transform: translateX(-6px) translateY(0px) rotate(-2deg); }
+  75% { transform: translateX(-3px) translateY(-5px) rotate(1deg); }
+}
+@keyframes hugPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+@keyframes walkBounce {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-5px); }
+  50% { transform: translateY(0px); }
+  75% { transform: translateY(-5px); }
+}
+@keyframes waveDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(16px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.vs-eye { transform-box: fill-box; transform-origin: center; animation: vsBlink 4.6s infinite ease-in-out; }
+.vs-bouquet { transform-box: fill-box; transform-origin: bottom center; animation: swayBouquet 3.6s infinite ease-in-out; }
+.vs-wave { animation: waveDrift 6.5s infinite ease-in-out; }
+.vs-cloud { animation: waveDrift 14s infinite ease-in-out; }
+.vs-twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s infinite ease-in-out; }
+.vs-heart-float { transform-box: fill-box; transform-origin: center; animation: floatHeart 3.4s infinite ease-out; }
+.vs-breath { animation: gentleBreath 3.8s infinite ease-in-out; }
+.vs-dance-l { transform-box: fill-box; transform-origin: bottom center; animation: swayCoupleLeft 1.9s infinite ease-in-out; }
+.vs-dance-r { transform-box: fill-box; transform-origin: bottom center; animation: swayCoupleRight 1.9s infinite ease-in-out; }
+.vs-hug-pulse { transform-box: fill-box; transform-origin: bottom center; animation: hugPulse 2.8s infinite ease-in-out; }
+.vs-walk { animation: walkBounce 1.2s infinite ease-in-out; }
+.vs-no-scrollbar::-webkit-scrollbar { display: none; }
+.vs-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

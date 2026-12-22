@@ -1,0 +1,12 @@
+:root {
+  --vs-bg: #f8f9fa;
+  --vs-surface: #ffffff;
+  --vs-text: #111827;
+  --vs-muted: #6b7280;
+  --vs-border: #e5e7eb;
+  --vs-brand: #e11d48;
+  --vs-brand-dark: #be123c;
+  --vs-brand-soft: #fff1f2;
+  --vs-radius-card: 24px;
+  --vs-radius-pill: 9999px;
+}
