@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { BRIDES, GROOMS } from '../data/characters';
 import { useInvitation } from '../context/InvitationContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -7,7 +8,7 @@ import { generateSlug } from '../utils/generateSlug';
 import StepNavigation from '../components/editor/StepNavigation/StepNavigation';
 import WeddingCanvas from '../components/editor/WeddingCanvas/WeddingCanvas';
 import WeddingForm from '../components/editor/WeddingForm/WeddingForm';
-import CharacterGallery from '../components/editor/CharacterGallery/CharacterGallery';
+import EditorCharacterPanel from '../components/editor/CoupleCustomizer/EditorCharacterPanel';
 import SceneGallery from '../components/editor/SceneGallery/SceneGallery';
 import Preview from '../components/editor/Preview/Preview';
 import MobilePreviewModal from '../components/editor/Preview/MobilePreviewModal';
@@ -19,6 +20,25 @@ export default function EditorPage() {
   const { showToast } = useToast();
   const [step, setStep] = useState(1);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const brideOverrides = weddingData.brideOverrides ?? {};
+  const groomOverrides = weddingData.groomOverrides ?? {};
+
+  const syncBrideName = (nextName: string) => {
+    const isPresetOrEmpty =
+      !weddingData.brideName?.trim() || BRIDES.some((b) => b.name === weddingData.brideName);
+    if (isPresetOrEmpty && weddingData.brideName !== nextName) {
+      updateField('brideName', nextName);
+    }
+  };
+
+  const syncGroomName = (nextName: string) => {
+    const isPresetOrEmpty =
+      !weddingData.groomName?.trim() || GROOMS.some((g) => g.name === weddingData.groomName);
+    if (isPresetOrEmpty && weddingData.groomName !== nextName) {
+      updateField('groomName', nextName);
+    }
+  };
 
   const handleCopyLink = () => {
     const slug = generateSlug(weddingData.brideName, weddingData.groomName);
@@ -41,13 +61,15 @@ export default function EditorPage() {
       <StepNavigation currentStep={step} onSelectStep={setStep} savedNotice={savedNotice} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="lg:col-span-7">
+        <section className="lg:col-span-7 lg:sticky lg:top-6 lg:self-start">
           <WeddingCanvas
             title={`${weddingData.brideName || 'Sofía'} & ${weddingData.groomName || 'Mateo'}`}
             subtitle={activeScenario.name}
             scenarioId={weddingData.scenarioId}
             groom={activeGroom}
             bride={activeBride}
+            groomOverrides={groomOverrides}
+            brideOverrides={brideOverrides}
             pose={weddingData.pose}
             showHearts={weddingData.showHearts}
             onPoseChange={(p) => updateField('pose', p)}
@@ -60,11 +82,36 @@ export default function EditorPage() {
           <div className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             {step === 1 && <WeddingForm mode="info" data={weddingData} onChange={updateField} />}
             {step === 2 && (
-              <CharacterGallery
-                groomId={weddingData.groomId}
+              <EditorCharacterPanel
+                embedded
+                brides={BRIDES}
+                grooms={GROOMS}
                 brideId={weddingData.brideId}
-                onSelectGroom={(id) => updateField('groomId', id)}
-                onSelectBride={(id) => updateField('brideId', id)}
+                groomId={weddingData.groomId}
+                brideOverrides={brideOverrides}
+                groomOverrides={groomOverrides}
+                onUpdateBride={(bride, nextOverrides) => {
+                  if (bride.id !== weddingData.brideId) {
+                    updateField('brideId', bride.id);
+                    syncBrideName(bride.name);
+                  }
+                  updateField('brideOverrides', nextOverrides);
+                }}
+                onUpdateGroom={(groom, nextOverrides) => {
+                  if (groom.id !== weddingData.groomId) {
+                    updateField('groomId', groom.id);
+                    syncGroomName(groom.name);
+                  }
+                  updateField('groomOverrides', nextOverrides);
+                }}
+                onRandomize={({ bride, groom, brideOverrides: nextBride, groomOverrides: nextGroom }) => {
+                  updateField('brideId', bride.id);
+                  updateField('groomId', groom.id);
+                  syncBrideName(bride.name);
+                  syncGroomName(groom.name);
+                  updateField('brideOverrides', nextBride);
+                  updateField('groomOverrides', nextGroom);
+                }}
               />
             )}
             {step === 3 && (
@@ -72,6 +119,8 @@ export default function EditorPage() {
                 selectedId={weddingData.scenarioId}
                 groom={activeGroom}
                 bride={activeBride}
+                groomOverrides={groomOverrides}
+                brideOverrides={brideOverrides}
                 pose={weddingData.pose}
                 onSelect={(id) => updateField('scenarioId', id)}
               />
@@ -98,7 +147,13 @@ export default function EditorPage() {
         </section>
       </div>
 
-      <MobilePreviewModal isOpen={mobileOpen} data={weddingData} groom={activeGroom} bride={activeBride} onClose={() => setMobileOpen(false)} />
+      <MobilePreviewModal
+        isOpen={mobileOpen}
+        data={weddingData}
+        groom={activeGroom}
+        bride={activeBride}
+        onClose={() => setMobileOpen(false)}
+      />
     </main>
   );
 }

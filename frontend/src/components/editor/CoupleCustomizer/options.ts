@@ -1,4 +1,9 @@
-import type { BrideDressStyle } from '../WeddingCanvas/characters/types'
+﻿import type {
+  BrideAppearanceProps,
+  BrideDressStyle,
+  CharacterBuild,
+  GroomAppearanceProps,
+} from '../WeddingCanvas/characters/types'
 
 export const HAIR_COLORS = [
   { id: 'blonde', label: 'Rubio', hex: '#f2d58b' },
@@ -63,3 +68,68 @@ export const TIE_OPTIONS = [
   { id: 'bowtie', label: 'Moño' },
   { id: 'tie', label: 'Corbata' },
 ] as const
+
+export const BEARD_OPTIONS = [
+  { id: 'none', label: 'Sin barba' },
+  { id: 'stubble', label: 'Tres días' },
+  { id: 'mustache', label: 'Bigote' },
+  { id: 'full', label: 'Completa' },
+] as const
+
+export const BRIDE_BUILD_OPTIONS: ReadonlyArray<{ id: CharacterBuild; label: string }> = [
+  { id: 'slim', label: 'Delgada' },
+  { id: 'regular', label: 'Media' },
+  { id: 'robusto', label: 'Robusta' },
+  { id: 'gordito', label: 'Gordita' },
+]
+
+export const GROOM_BUILD_OPTIONS: ReadonlyArray<{ id: CharacterBuild; label: string }> = [
+  { id: 'slim', label: 'Delgado' },
+  { id: 'regular', label: 'Medio' },
+  { id: 'robusto', label: 'Robusto' },
+  { id: 'gordito', label: 'Gordito' },
+]
+
+export const HEIGHT_LIMITS = {
+  bride: { min: 145, max: 195, defaultCm: 165 },
+  groom: { min: 155, max: 200, defaultCm: 175 },
+} as const
+
+export function pickRandom<T>(items: readonly T[]): T {
+  return items[Math.floor(Math.random() * items.length)]
+}
+
+export function createRandomOverrides(includeBody = false): {
+  brideOverrides: BrideAppearanceProps
+  groomOverrides: GroomAppearanceProps
+} {
+  const randomHair = pickRandom(GROOM_HAIR_OPTIONS)
+  const brideOverrides: BrideAppearanceProps = {
+    hairStyle: pickRandom(BRIDE_HAIR_OPTIONS).id,
+    hairColor: pickRandom(HAIR_COLORS).hex,
+    skinColor: pickRandom(SKIN_TONES).hex,
+    dressStyle: pickRandom(DRESS_STYLES).id,
+    dressColor: pickRandom(DRESS_COLORS).hex,
+    ...(includeBody
+      ? {
+          build: pickRandom(BRIDE_BUILD_OPTIONS).id,
+          heightCm: 155 + Math.floor(Math.random() * 24),
+        }
+      : {}),
+  }
+  const groomOverrides: GroomAppearanceProps = {
+    hairStyle: randomHair.id,
+    beard: randomHair.id === 'classic' ? 'full' : pickRandom(BEARD_OPTIONS).id,
+    hairColor: pickRandom(HAIR_COLORS).hex,
+    skinColor: pickRandom(SKIN_TONES).hex,
+    suitColor: pickRandom(SUIT_COLORS).hex,
+    tieType: pickRandom(TIE_OPTIONS).id,
+    ...(includeBody
+      ? {
+          build: pickRandom(GROOM_BUILD_OPTIONS).id,
+          heightCm: 165 + Math.floor(Math.random() * 24),
+        }
+      : {}),
+  }
+  return { brideOverrides, groomOverrides }
+}

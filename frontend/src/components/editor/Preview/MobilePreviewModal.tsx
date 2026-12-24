@@ -50,7 +50,15 @@ export default function MobilePreviewModal({ isOpen, data, groom, bride, onClose
         </div>
         <div className="max-h-[78vh] overflow-y-auto p-5">
           <div className="aspect-video w-full overflow-hidden rounded-[20px] shadow-sm">
-            <FlatVectorScene scenarioId={data.scenarioId} groom={groom} bride={bride} pose={data.pose} showHearts={data.showHearts} />
+            <FlatVectorScene
+              scenarioId={data.scenarioId}
+              groom={groom}
+              bride={bride}
+              groomOverrides={data.groomOverrides}
+              brideOverrides={data.brideOverrides}
+              pose={data.pose}
+              showHearts={data.showHearts}
+            />
           </div>
           <div className="mt-4 text-center">
             <span className="rounded-full bg-rose-50 px-3 py-1 text-[10px] font-bold" style={{ color: data.accentColor }}>{data.subtitle}</span>

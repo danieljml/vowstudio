@@ -1,3 +1,7 @@
+import type {
+  BrideAppearanceProps,
+  GroomAppearanceProps,
+} from '../components/editor/WeddingCanvas/characters/types';
 import type { AnimationPose, ScenarioId } from './scenario';
 
 export interface WeddingData {
@@ -14,6 +18,8 @@ export interface WeddingData {
   scenarioId: ScenarioId;
   groomId: string;
   brideId: string;
+  groomOverrides?: GroomAppearanceProps;
+  brideOverrides?: BrideAppearanceProps;
   pose: AnimationPose;
   showHearts: boolean;
   accentColor: string;

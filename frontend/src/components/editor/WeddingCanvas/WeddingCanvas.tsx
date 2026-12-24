@@ -1,8 +1,8 @@
-import React from 'react';
 import FlatVectorScene from './FlatVectorScene';
 import { ANIMATION_MODES } from '../../../data/scenarios';
 import type { BrideCharacter, GroomCharacter } from '../../../types/character';
 import type { AnimationPose, ScenarioId } from '../../../types/scenario';
+import type { BrideAppearanceProps, GroomAppearanceProps } from './characters/types';
 import { HeartIcon, SmartphoneIcon } from '../../common/Icons/Icons';
 
 interface WeddingCanvasProps {
@@ -11,6 +11,8 @@ interface WeddingCanvasProps {
   scenarioId: ScenarioId;
   groom: GroomCharacter;
   bride: BrideCharacter;
+  groomOverrides?: GroomAppearanceProps;
+  brideOverrides?: BrideAppearanceProps;
   pose: AnimationPose;
   showHearts: boolean;
   onPoseChange: (pose: AnimationPose) => void;
@@ -24,6 +26,8 @@ export default function WeddingCanvas({
   scenarioId,
   groom,
   bride,
+  groomOverrides,
+  brideOverrides,
   pose,
   showHearts,
   onPoseChange,
@@ -48,7 +52,15 @@ export default function WeddingCanvas({
       </div>
 
       <div className="aspect-video w-full overflow-hidden rounded-[20px] shadow-inner">
-        <FlatVectorScene scenarioId={scenarioId} groom={groom} bride={bride} pose={pose} showHearts={showHearts} />
+        <FlatVectorScene
+          scenarioId={scenarioId}
+          groom={groom}
+          bride={bride}
+          groomOverrides={groomOverrides}
+          brideOverrides={brideOverrides}
+          pose={pose}
+          showHearts={showHearts}
+        />
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/60 bg-[#F8F9FA] p-2.5">

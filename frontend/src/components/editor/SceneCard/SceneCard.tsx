@@ -1,18 +1,27 @@
-import React from 'react';
-import FlatVectorScene from '../WeddingCanvas/FlatVectorScene';
-import type { BrideCharacter, GroomCharacter } from '../../../types/character';
-import type { AnimationPose, Scenario, ScenarioId } from '../../../types/scenario';
+import FlatVectorScene from '../WeddingCanvas/FlatVectorScene'
+import type { BrideCharacter, GroomCharacter } from '../../../types/character'
+import type { AnimationPose, Scenario, ScenarioId } from '../../../types/scenario'
+import type { BrideAppearanceProps, GroomAppearanceProps } from '../WeddingCanvas/characters/types'
 
 interface SceneCardProps {
-  scenario: Scenario;
-  groom: GroomCharacter;
-  bride: BrideCharacter;
-  pose?: AnimationPose;
-  selected: boolean;
-  onSelect: (id: ScenarioId) => void;
+  scenario: Scenario
+  groom: GroomCharacter
+  bride: BrideCharacter
+  pose?: AnimationPose
+  selected: boolean
+  onSelect: (id: ScenarioId) => void
+  groomOverrides?: GroomAppearanceProps
+  brideOverrides?: BrideAppearanceProps
 }
 
-export default function SceneCard({ scenario, groom, bride, pose = 'holding_hands', selected, onSelect }: SceneCardProps) {
+export default function SceneCard({
+  scenario,
+  groom,
+  bride,
+  pose = 'holding_hands',
+  selected,
+  onSelect,
+}: SceneCardProps) {
   return (
     <button
       type="button"
@@ -24,5 +33,5 @@ export default function SceneCard({ scenario, groom, bride, pose = 'holding_hand
       </div>
       <div className="p-2 text-[11px] font-bold text-[#111827]">{scenario.name}</div>
     </button>
-  );
+  )
 }
