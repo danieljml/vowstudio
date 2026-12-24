@@ -1,12 +1,15 @@
-import React, { useId } from 'react';
+import { useId } from 'react';
 import FlatVectorCharacter from './FlatVectorCharacter';
 import type { BrideCharacter, GroomCharacter } from '../../../types/character';
 import type { AnimationPose, ScenarioId } from '../../../types/scenario';
+import type { BrideAppearanceProps, GroomAppearanceProps } from './characters/types';
 
 interface FlatVectorSceneProps {
   scenarioId: ScenarioId;
   groom: GroomCharacter;
   bride: BrideCharacter;
+  groomOverrides?: GroomAppearanceProps;
+  brideOverrides?: BrideAppearanceProps;
   pose?: AnimationPose;
   showHearts?: boolean;
   className?: string;
@@ -16,13 +19,17 @@ export default function FlatVectorScene({
   scenarioId,
   groom,
   bride,
+  groomOverrides,
+  brideOverrides,
   pose = 'holding_hands',
   showHearts = true,
   className = 'w-full h-full'
 }: FlatVectorSceneProps) {
   const uid = useId().replace(/:/g, '');
+  const groomBuild = groomOverrides?.build ?? groom.build;
+  const brideBuild = brideOverrides?.build ?? bride.build;
   const wideOffset =
-    groom.build === 'gordito' || groom.build === 'robusto' || bride.build === 'gordito' || bride.build === 'robusto'
+    groomBuild === 'gordito' || groomBuild === 'robusto' || brideBuild === 'gordito' || brideBuild === 'robusto'
       ? 5
       : 0;
 
@@ -208,10 +215,22 @@ export default function FlatVectorScene({
       <g transform="translate(400, 252)">
         <ellipse cx="0" cy="154" rx="126" ry="11" fill="#0f172a" opacity="0.14" />
         <g transform={`translate(${brideX}, 0) rotate(${brideRot}) scale(0.98)`}>
-          <FlatVectorCharacter character={bride} gender="female" poseClass={bridePoseClass} extendInnerArm={extendInnerArm} />
+          <FlatVectorCharacter
+            character={bride}
+            gender="female"
+            poseClass={bridePoseClass}
+            extendInnerArm={extendInnerArm}
+            {...brideOverrides}
+          />
         </g>
         <g transform={`translate(${groomX}, 0) rotate(${groomRot}) scale(0.98)`}>
-          <FlatVectorCharacter character={groom} gender="male" poseClass={groomPoseClass} extendInnerArm={extendInnerArm} />
+          <FlatVectorCharacter
+            character={groom}
+            gender="male"
+            poseClass={groomPoseClass}
+            extendInnerArm={extendInnerArm}
+            {...groomOverrides}
+          />
         </g>
         {showHearts && (
           <g>

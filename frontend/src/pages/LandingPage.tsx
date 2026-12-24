@@ -1,11 +1,12 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BRIDES, GROOMS } from '../data/characters'
 import { ANIMATION_MODES, SCENARIOS } from '../data/scenarios'
 import { useInvitation } from '../context/InvitationContext'
 import { useAuth } from '../context/AuthContext'
 import FlatVectorScene from '../components/editor/WeddingCanvas/FlatVectorScene'
-import CharacterCard from '../components/editor/CharacterCard/CharacterCard'
+import type { BrideAppearanceProps, GroomAppearanceProps } from '../components/editor/WeddingCanvas/characters/types'
+import CoupleCustomizer, { type CoupleChangePayload } from '../components/editor/CoupleCustomizer/CoupleCustomizer'
 import MobilePreviewModal from '../components/editor/Preview/MobilePreviewModal'
 import { ArrowRightIcon, SmartphoneIcon, SparklesIcon } from '../components/common/Icons/Icons'
 
@@ -14,8 +15,26 @@ export default function LandingPage() {
   const { isLoggedIn } = useAuth()
   const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [brideOverrides, setBrideOverrides] = useState<BrideAppearanceProps>({})
+  const [groomOverrides, setGroomOverrides] = useState<GroomAppearanceProps>({})
 
   const goToEditor = () => navigate(isLoggedIn ? '/editor' : '/login', { state: { from: '/editor' } })
+
+  const handleCoupleChange = ({
+    bride,
+    groom,
+    brideOverrides: nextBrideOverrides,
+    groomOverrides: nextGroomOverrides,
+  }: CoupleChangePayload) => {
+    if (bride.id !== weddingData.brideId) {
+      updateField('brideId', bride.id)
+    }
+    if (groom.id !== weddingData.groomId) {
+      updateField('groomId', groom.id)
+    }
+    setBrideOverrides(nextBrideOverrides)
+    setGroomOverrides(nextGroomOverrides)
+  }
 
   return (
     <main className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 lg:px-8">
@@ -65,6 +84,8 @@ export default function LandingPage() {
                 scenarioId={weddingData.scenarioId}
                 groom={activeGroom}
                 bride={activeBride}
+                groomOverrides={groomOverrides}
+                brideOverrides={brideOverrides}
                 pose={weddingData.pose}
                 showHearts={weddingData.showHearts}
               />
@@ -97,53 +118,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-center text-2xl font-extrabold text-[#111827]">Prueba los 14 personajes en vivo</h2>
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="grid grid-cols-2 gap-2.5 lg:col-span-4">
-            {BRIDES.map(b => (
-              <CharacterCard
-                key={b.id}
-                character={b}
-                gender="female"
-                selected={weddingData.brideId === b.id}
-                onSelect={id => updateField('brideId', id)}
-                showDesc
-              />
-            ))}
-          </div>
-          <div className="flex flex-col items-center justify-center rounded-[22px] bg-[#F8F9FA] p-4 lg:col-span-4">
-            <div className="aspect-video w-full overflow-hidden rounded-[18px]">
-              <FlatVectorScene
-                scenarioId={weddingData.scenarioId}
-                groom={activeGroom}
-                bride={activeBride}
-                pose="holding_hands"
-                showHearts
-              />
-            </div>
-            <button
-              type="button"
-              onClick={goToEditor}
-              className="mt-4 w-full rounded-full bg-[#E11D48] py-2.5 text-xs font-semibold text-white hover:bg-rose-700"
-            >
-              Usar esta pareja en el Editor
-            </button>
-          </div>
-          <div className="grid grid-cols-2 gap-2.5 lg:col-span-4">
-            {GROOMS.map(g => (
-              <CharacterCard
-                key={g.id}
-                character={g}
-                gender="male"
-                selected={weddingData.groomId === g.id}
-                onSelect={id => updateField('groomId', id)}
-                showDesc
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <CoupleCustomizer
+        brides={BRIDES}
+        grooms={GROOMS}
+        initialBrideId={weddingData.brideId}
+        initialGroomId={weddingData.groomId}
+        onChange={handleCoupleChange}
+        onUseCouple={payload => {
+          handleCoupleChange(payload)
+          goToEditor()
+        }}
+      />
 
       <MobilePreviewModal
         isOpen={mobileOpen}
