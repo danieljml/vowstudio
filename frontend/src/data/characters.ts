@@ -112,7 +112,7 @@ export const GROOMS: GroomCharacter[] = [
     skinShade: '#e3bba0',
     hair: '#b4532a',
     hairHighlight: '#dc7a48',
-    hairStyle: 'wavy',
+    hairStyle: 'slick',
     beard: 'mustache',
     suit: '#1e4635',
     suitLapel: '#143124',

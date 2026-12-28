@@ -1,5 +1,5 @@
 export type CharacterBuild = 'slim' | 'medium' | 'gordito' | 'robusto'
-export type GroomHairStyle = 'classic' | 'curly' | 'wavy' | 'quiff' | 'buzz'
+export type GroomHairStyle = 'classic' | 'curly' | 'wavy' | 'quiff' | 'buzz' | 'slick'
 export type BrideHairStyle = 'long_wavy' | 'sleek' | 'curly_full' | 'shoulder_wavy' | 'updo'
 export type DressStyle = 'sweetheart' | 'vneck' | 'offshoulder' | 'boatneck' | 'boho'
 

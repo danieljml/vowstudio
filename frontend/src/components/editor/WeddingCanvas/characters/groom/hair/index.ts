@@ -3,6 +3,7 @@ import { BuzzHair } from './BuzzHair'
 import { ClassicHair } from './ClassicHair'
 import { CurlyHair } from './CurlyHair'
 import { QuiffHair } from './QuiffHair'
+import { SlickHair } from './SlickHair'
 import { WavyHair } from './WavyHair'
 
 export const GROOM_HAIR_STYLES: Record<string, HairStyleDef> = {
@@ -11,6 +12,7 @@ export const GROOM_HAIR_STYLES: Record<string, HairStyleDef> = {
   wavy: WavyHair,
   quiff: QuiffHair,
   buzz: BuzzHair,
+  slick: SlickHair,
 }
 
 export function getGroomHairStyle(style: string): HairStyleDef {

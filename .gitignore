@@ -14,3 +14,5 @@ build/
 *.log
 .eslintcache
 .DS_Store
+
+assets/
