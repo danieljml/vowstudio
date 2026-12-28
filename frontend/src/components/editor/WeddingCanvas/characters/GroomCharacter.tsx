@@ -2,7 +2,7 @@
 import { GroomSuit } from './groom/GroomSuit'
 import { getGroomHairStyle } from './groom/hair'
 import { CharacterFace } from './shared/CharacterFace'
-import type { CharacterMetrics, ResolvedGroomAppearance } from './types'
+import type { CharacterGender, CharacterMetrics, ResolvedGroomAppearance } from './types'
 
 interface GroomCharacterProps {
   appearance: ResolvedGroomAppearance
@@ -27,26 +27,13 @@ export function GroomCharacter({ appearance, metrics, uid, extendInnerArm }: Gro
   return (
     <g>
       <Hair.Back {...hairProps} />
-
-      <ellipse cx={-cheekRx - 2} cy="-98" rx="6" ry="9" fill={appearance.skinColor} />
-      <ellipse cx={cheekRx + 2} cy="-98" rx="6" ry="9" fill={appearance.skinColor} />
-      <rect x="-11" y="-68" width="22" height="24" rx="7" fill={appearance.skinColor} />
-
       <GroomSuit appearance={appearance} shoulderW={shoulderW} extendInnerArm={extendInnerArm} />
-
-      <path
-        d={`M${-cheekRx} -112 C${-cheekRx} -132, -14 -138, 0 -138 C14 -138, ${cheekRx} -132, ${cheekRx} -112 L${cheekRx - 2} -86 C${cheekRx - 2} -66, 12 -60, 0 -60 C-12 -60, ${-cheekRx + 2} -66, ${-cheekRx + 2} -86 Z`}
-        fill={appearance.skinColor}
+      <CharacterFace
+        gender={appearance.gender}
+        hairColor={appearance.hairColor}
+        skinShade={appearance.skinShade}
+        skinColor={appearance.skinColor}
       />
-
-      <GroomBeard
-        beard={appearance.beard}
-        hair={appearance.hairColor}
-        skin={appearance.skinColor}
-        cheekRx={cheekRx}
-      />
-
-      <CharacterFace hairColor={appearance.hairColor} skinShade={appearance.skinShade} />
 
       <Hair.Front {...hairProps} />
     </g>

@@ -73,6 +73,7 @@ export interface ResolvedGroomAppearance {
   tieType: GroomCharacter['tieType']
   tieColor: string
   pocketSquareColor: string
+  gender: CharacterGender
 }
 
 export interface ResolvedBrideAppearance {
