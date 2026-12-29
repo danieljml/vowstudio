@@ -1,8 +1,7 @@
-﻿import { GroomBeard } from './groom/GroomBeard'
-import { GroomSuit } from './groom/GroomSuit'
+﻿import { GroomSuit } from './groom/GroomSuit'
 import { getGroomHairStyle } from './groom/hair'
 import { CharacterFace } from './shared/CharacterFace'
-import type { CharacterGender, CharacterMetrics, ResolvedGroomAppearance } from './types'
+import type { CharacterMetrics, ResolvedGroomAppearance } from './types'
 
 interface GroomCharacterProps {
   appearance: ResolvedGroomAppearance
@@ -13,7 +12,7 @@ interface GroomCharacterProps {
 
 export function GroomCharacter({ appearance, metrics, uid, extendInnerArm }: GroomCharacterProps) {
   const { shoulderW, cheekRx } = metrics
-  const Hair = getGroomHairStyle(appearance.hairStyle)
+  const GroomHair = getGroomHairStyle(appearance.hairStyle)
 
   const hairProps = {
     hair: appearance.hairColor,
@@ -26,16 +25,16 @@ export function GroomCharacter({ appearance, metrics, uid, extendInnerArm }: Gro
 
   return (
     <g>
-      <Hair.Back {...hairProps} />
       <GroomSuit appearance={appearance} shoulderW={shoulderW} extendInnerArm={extendInnerArm} />
       <CharacterFace
         gender={appearance.gender}
         hairColor={appearance.hairColor}
         skinShade={appearance.skinShade}
         skinColor={appearance.skinColor}
+        cheekRx={cheekRx}
       />
 
-      <Hair.Front {...hairProps} />
+      <GroomHair {...hairProps} />
     </g>
   )
 }

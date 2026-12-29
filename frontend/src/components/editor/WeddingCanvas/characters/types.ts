@@ -88,6 +88,7 @@ export interface ResolvedBrideAppearance {
   dressColor: string
   veilColor: string
   bouquetColor: string
+  gender: CharacterGender
 }
 
 export interface GroomHairProps {
@@ -99,9 +100,15 @@ export interface GroomHairProps {
   beard?: GroomCharacter['beard']
 }
 
-export interface HairStyleDef {
-  Back: ComponentType<GroomHairProps>
-  Front: ComponentType<GroomHairProps>
+export interface CharacterHairProps {
+  hair: string
+  highlight?: string
+  cheekRx: number
+}
+
+export interface HairStyleDef<T = CharacterHairProps> {
+  Back: ComponentType<T>
+  Front: ComponentType<T>
 }
 
 export type BrideDressStyle = 'classic' | 'mermaid' | 'princess'

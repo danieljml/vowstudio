@@ -14,6 +14,7 @@ export function resolveGroomProps(props: GroomAppearanceProps, preset?: GroomCha
   const shirtColor = props.shirtColor ?? DEFAULT_GROOM.shirtColor
 
   return {
+    gender: 'male',
     skinColor,
     skinShade: props.skinShade ?? preset?.skinShade ?? shiftHexLightness(skinColor, -0.15),
     hairColor: props.hairColor ?? preset?.hair ?? DEFAULT_GROOM.hairColor,

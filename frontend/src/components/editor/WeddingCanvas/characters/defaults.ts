@@ -9,6 +9,7 @@ export const GROUND_Y = 152
 export const DEFAULT_HAIR_HIGHLIGHT = 'rgba(255, 255, 255, 0.28)'
 
 export const DEFAULT_GROOM: ResolvedGroomAppearance = {
+  gender: 'male',
   skinColor: '#f1c9a5',
   skinShade: '#cc9f7d',
   hairColor: '#2c221c',
@@ -29,6 +30,7 @@ export const DEFAULT_GROOM: ResolvedGroomAppearance = {
 }
 
 export const DEFAULT_BRIDE: ResolvedBrideAppearance = {
+  gender: 'female',
   skinColor: '#f1c9a5',
   skinShade: '#cc9f7d',
   hairColor: '#3b2618',
@@ -42,4 +44,3 @@ export const DEFAULT_BRIDE: ResolvedBrideAppearance = {
   dressColor: '#ffffff',
   dressStyle: 'classic',
 }
-

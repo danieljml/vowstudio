@@ -53,12 +53,14 @@ const Male = () => (
 const Female = () => (
   <g transform="translate(-50, -169) scale(0.11)">
     <style>
-      {`
-              .piel-base        { fill: var(--color-piel); }
-              .piel-sombra-1    { fill: color-mix(in srgb, var(--color-piel) 88%, black); }
-              .piel-sombra-2    { fill: color-mix(in srgb, var(--color-piel) 78%, black); }
-              .piel-sombra-prof { fill: color-mix(in srgb, var(--color-piel) 68%, black); }
-            `}
+      <style>
+        {`
+          #g-bride-face .piel-base        { fill: var(--color-piel); }
+          #g-bride-face .piel-sombra-1    { fill: color-mix(in srgb, var(--color-piel) 82%, #9e2a5b); }
+          #g-bride-face .piel-sombra-2    { fill: color-mix(in srgb, var(--color-piel) 72%, #9e2a5b); }
+          #g-bride-face .piel-sombra-prof { fill: color-mix(in srgb, var(--color-piel) 62%, #85204c); }
+        `}
+      </style>
     </style>
     <g id="g-bride-face" display="inline" transform="translate(-8.398 88.184)">
       <path

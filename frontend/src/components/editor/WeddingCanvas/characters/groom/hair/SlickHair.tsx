@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { GroomHairProps } from '../../types'
-const SlickHairFront: React.FC<GroomHairProps> = ({ hair, cheekRx }) => {
+
+export const SlickHair: React.FC<GroomHairProps> = ({ hair, cheekRx }) => {
   // 1. Pon aquí el cheekRx del personaje con el que probaste el ajuste
   const BASE_CHEEK_RX = 26
   const scaleX = cheekRx / BASE_CHEEK_RX
@@ -63,9 +64,4 @@ const SlickHairFront: React.FC<GroomHairProps> = ({ hair, cheekRx }) => {
       </g>
     </g>
   )
-}
-// Exporta también un objeto con { Back, Front } para que coincida con getGroomHairStyle()
-export const SlickHair = {
-  Back: () => null, // Si tu SVG solo es la parte frontal, Back no pinta nada
-  Front: SlickHairFront,
 }
