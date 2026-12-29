@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { BrideCharacter, GroomCharacter } from '../../../../types/character'
+import type { BrideBodyType, BrideCharacter, GroomCharacter } from '../../../../types/character'
 
 export type CharacterGender = 'male' | 'female'
 export type CharacterBuild = 'slim' | 'regular' | 'robusto' | 'gordito' | (string & {})
@@ -83,6 +83,7 @@ export interface ResolvedBrideAppearance {
   hairHighlight: string
   hairStyle: string
   build: CharacterBuild
+  body: BrideBodyType
   heightCm: number
   shoeColor: string
   dressColor: string

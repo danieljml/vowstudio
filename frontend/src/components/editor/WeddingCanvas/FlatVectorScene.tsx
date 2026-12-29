@@ -1,18 +1,18 @@
-import { useId } from 'react';
-import FlatVectorCharacter from './FlatVectorCharacter';
-import type { BrideCharacter, GroomCharacter } from '../../../types/character';
-import type { AnimationPose, ScenarioId } from '../../../types/scenario';
-import type { BrideAppearanceProps, GroomAppearanceProps } from './characters/types';
+import { useId } from 'react'
+import FlatVectorCharacter from './FlatVectorCharacter'
+import type { BrideCharacter, GroomCharacter } from '../../../types/character'
+import type { AnimationPose, ScenarioId } from '../../../types/scenario'
+import type { BrideAppearanceProps, GroomAppearanceProps } from './characters/types'
 
 interface FlatVectorSceneProps {
-  scenarioId: ScenarioId;
-  groom: GroomCharacter;
-  bride: BrideCharacter;
-  groomOverrides?: GroomAppearanceProps;
-  brideOverrides?: BrideAppearanceProps;
-  pose?: AnimationPose;
-  showHearts?: boolean;
-  className?: string;
+  scenarioId: ScenarioId
+  groom: GroomCharacter
+  bride: BrideCharacter
+  groomOverrides?: GroomAppearanceProps
+  brideOverrides?: BrideAppearanceProps
+  pose?: AnimationPose
+  showHearts?: boolean
+  className?: string
 }
 
 export default function FlatVectorScene({
@@ -23,49 +23,54 @@ export default function FlatVectorScene({
   brideOverrides,
   pose = 'holding_hands',
   showHearts = true,
-  className = 'w-full h-full'
+  className = 'w-full h-full',
 }: FlatVectorSceneProps) {
-  const uid = useId().replace(/:/g, '');
-  const groomBuild = groomOverrides?.build ?? groom.build;
-  const brideBuild = brideOverrides?.build ?? bride.build;
+  const uid = useId().replace(/:/g, '')
+  const groomBuild = groomOverrides?.build ?? groom.build
+  const brideBuild = brideOverrides?.build ?? bride.build
   const wideOffset =
-    groomBuild === 'gordito' || groomBuild === 'robusto' || brideBuild === 'gordito' || brideBuild === 'robusto'
-      ? 5
-      : 0;
+    groomBuild === 'gordito' || groomBuild === 'robusto' || brideBuild === 'gordito' || brideBuild === 'robusto' ? 5 : 0
 
-  let brideX = -56 - wideOffset;
-  let groomX = 56 + wideOffset;
-  let brideRot = 0;
-  let groomRot = 0;
-  let bridePoseClass = 'vs-breath';
-  let groomPoseClass = 'vs-breath';
-  let extendInnerArm = false;
+  let brideX = -56 - wideOffset
+  let groomX = 56 + wideOffset
+  let brideRot = 0
+  let groomRot = 0
+  let bridePoseClass = 'vs-breath'
+  let groomPoseClass = 'vs-breath'
+  let extendInnerArm = false
 
   if (pose === 'holding_hands') {
-    brideX = -48 - wideOffset * 0.5;
-    groomX = 48 + wideOffset * 0.5;
-    extendInnerArm = true;
+    brideX = -48 - wideOffset * 0.5
+    groomX = 48 + wideOffset * 0.5
+    extendInnerArm = true
   } else if (pose === 'hugging') {
-    brideX = -41 - wideOffset * 0.5;
-    groomX = 41 + wideOffset * 0.5;
-    brideRot = 3;
-    groomRot = -3;
-    bridePoseClass = 'vs-hug-pulse';
-    groomPoseClass = 'vs-hug-pulse';
+    brideX = -41 - wideOffset * 0.5
+    groomX = 41 + wideOffset * 0.5
+    brideRot = 3
+    groomRot = -3
+    bridePoseClass = 'vs-hug-pulse'
+    groomPoseClass = 'vs-hug-pulse'
   } else if (pose === 'dancing') {
-    brideX = -46 - wideOffset * 0.5;
-    groomX = 46 + wideOffset * 0.5;
-    bridePoseClass = 'vs-dance-l';
-    groomPoseClass = 'vs-dance-r';
+    brideX = -46 - wideOffset * 0.5
+    groomX = 46 + wideOffset * 0.5
+    bridePoseClass = 'vs-dance-l'
+    groomPoseClass = 'vs-dance-r'
   } else if (pose === 'walking') {
-    brideX = -54 - wideOffset * 0.5;
-    groomX = 54 + wideOffset * 0.5;
-    bridePoseClass = 'vs-walk';
-    groomPoseClass = 'vs-walk';
+    brideX = -54 - wideOffset * 0.5
+    groomX = 54 + wideOffset * 0.5
+    bridePoseClass = 'vs-walk'
+    groomPoseClass = 'vs-walk'
   }
 
   return (
-    <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" className={`block ${className}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Escena vectorial 2D: ${scenarioId}`}>
+    <svg
+      viewBox="0 0 800 450"
+      preserveAspectRatio="xMidYMid slice"
+      className={`block ${className}`}
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label={`Escena vectorial 2D: ${scenarioId}`}
+    >
       <defs>
         <radialGradient id={`sunHalo-${uid}`} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#fef08a" stopOpacity="0.95" />
@@ -119,10 +124,14 @@ export default function FlatVectorScene({
         <g>
           <rect width="800" height="450" fill="#7c2d12" />
           <rect x="0" y="300" width="800" height="150" fill="#451a03" />
-          {[76, 564].map((wx) => (
-            <path key={wx} d={`M${wx} 296 L${wx} 126 C${wx} 68, ${wx + 160} 68, ${wx + 160} 126 L${wx + 160} 296 Z`} fill="#1e293b" />
+          {[76, 564].map(wx => (
+            <path
+              key={wx}
+              d={`M${wx} 296 L${wx} 126 C${wx} 68, ${wx + 160} 68, ${wx + 160} 126 L${wx + 160} 296 Z`}
+              fill="#1e293b"
+            />
           ))}
-          {[156, 644].map((lx) => (
+          {[156, 644].map(lx => (
             <g key={lx}>
               <line x1={lx} y1="0" x2={lx} y2="74" stroke="#451a03" strokeWidth="4" />
               <path d={`M${lx - 26} 102 Q${lx} 66 ${lx + 26} 102 Z`} fill="#f59e0b" />
@@ -140,17 +149,21 @@ export default function FlatVectorScene({
           <rect x="92" y="274" width="38" height="46" rx="8" fill="#c2410c" />
           <circle cx="111" cy="252" r="26" fill="#22c55e" />
           <path d="M0 56 Q400 110 800 56" stroke="#94a3b8" strokeWidth="2" fill="none" />
-          {[90, 200, 320, 480, 600, 710].map((gx) => <circle key={gx} cx={gx} cy="82" r="5" fill="#fde047" className="vs-twinkle" />)}
+          {[90, 200, 320, 480, 600, 710].map(gx => (
+            <circle key={gx} cx={gx} cy="82" r="5" fill="#fde047" className="vs-twinkle" />
+          ))}
         </g>
       )}
       {scenarioId === 'viewpoint' && (
         <g>
           <rect width="800" height="450" fill={`url(#skyView-${uid})`} />
-          {[68, 160, 260, 540, 640, 732].map((sx, i) => <circle key={sx} cx={sx} cy={52 + (i % 3) * 28} r="2.5" fill="#fef08a" className="vs-twinkle" />)}
+          {[68, 160, 260, 540, 640, 732].map((sx, i) => (
+            <circle key={sx} cx={sx} cy={52 + (i % 3) * 28} r="2.5" fill="#fef08a" className="vs-twinkle" />
+          ))}
           <path d="M0 240 Q200 176 400 232 T800 212 L800 340 L0 340 Z" fill="#3730a3" />
           <rect x="0" y="330" width="800" height="120" fill="#334155" />
           <rect x="0" y="318" width="800" height="14" rx="4" fill="#64748b" />
-          {[116, 684].map((fx) => (
+          {[116, 684].map(fx => (
             <g key={fx}>
               <rect x={fx - 4} y="196" width="8" height="130" fill="#1e293b" />
               <rect x={fx - 14} y="170" width="28" height="30" rx="6" fill="#fef08a" className="vs-twinkle" />
@@ -165,7 +178,9 @@ export default function FlatVectorScene({
           <path d="M0 300 Q400 278 800 300 L800 450 L0 450 Z" fill="#84cc16" />
           <polygon points="310,300 490,300 620,450 180,450" fill="#f1f5f9" opacity="0.82" />
           <path d="M220 330 L220 162 C220 64, 580 64, 580 162 L580 330" stroke="#ffffff" strokeWidth="18" fill="none" />
-          {[260, 324, 400, 476, 540].map((rx, i) => <circle key={rx} cx={rx} cy={96 + (i === 2 ? -8 : 10)} r="14" fill={i % 2 === 0 ? '#d62828' : '#f472b6'} />)}
+          {[260, 324, 400, 476, 540].map((rx, i) => (
+            <circle key={rx} cx={rx} cy={96 + (i === 2 ? -8 : 10)} r="14" fill={i % 2 === 0 ? '#d62828' : '#f472b6'} />
+          ))}
           <circle cx="96" cy="306" r="46" fill="#15803d" />
           <circle cx="704" cy="306" r="46" fill="#15803d" />
         </g>
@@ -187,14 +202,21 @@ export default function FlatVectorScene({
         <g>
           <rect width="800" height="450" fill="#312e81" />
           <path d="M0 210 Q400 140 800 220 L800 330 L0 330 Z" fill="#f97316" opacity="0.4" />
-          {[{ x: 28, w: 86, h: 175 }, { x: 128, w: 96, h: 215 }, { x: 576, w: 96, h: 195 }, { x: 686, w: 88, h: 225 }].map((b, i) => (
+          {[
+            { x: 28, w: 86, h: 175 },
+            { x: 128, w: 96, h: 215 },
+            { x: 576, w: 96, h: 195 },
+            { x: 686, w: 88, h: 225 },
+          ].map((b, i) => (
             <g key={i}>
               <rect x={b.x} y={324 - b.h} width={b.w} height={b.h} fill="#1e293b" />
               <rect x={b.x + 16} y={348 - b.h} width="12" height="14" fill="#fde047" className="vs-twinkle" />
             </g>
           ))}
           <path d="M0 78 Q400 132 800 78" stroke="#cbd5e1" strokeWidth="2.5" fill="none" />
-          {[90, 210, 330, 470, 590, 710].map((lx) => <circle key={lx} cx={lx} cy="102" r="6" fill="#fef08a" className="vs-twinkle" />)}
+          {[90, 210, 330, 470, 590, 710].map(lx => (
+            <circle key={lx} cx={lx} cy="102" r="6" fill="#fef08a" className="vs-twinkle" />
+          ))}
           <rect x="0" y="320" width="800" height="130" fill="#78350f" />
         </g>
       )}
@@ -234,9 +256,16 @@ export default function FlatVectorScene({
         </g>
         {showHearts && (
           <g>
-            {[{ x: -12, y: -118, s: 0.95, d: '0s', c: '#E11D48' }, { x: 6, y: -138, s: 0.68, d: '1.1s', c: '#F472B6' }].map((h, i) => (
+            {[
+              { x: -12, y: -118, s: 0.95, d: '0s', c: '#E11D48' },
+              { x: 6, y: -138, s: 0.68, d: '1.1s', c: '#F472B6' },
+            ].map((h, i) => (
               <g key={i} className="vs-heart-float" style={{ animationDelay: h.d }}>
-                <path transform={`translate(${h.x}, ${h.y}) scale(${h.s})`} d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill={h.c} />
+                <path
+                  transform={`translate(${h.x}, ${h.y}) scale(${h.s})`}
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  fill={h.c}
+                />
               </g>
             ))}
           </g>
@@ -251,5 +280,5 @@ export default function FlatVectorScene({
         </g>
       )}
     </svg>
-  );
+  )
 }

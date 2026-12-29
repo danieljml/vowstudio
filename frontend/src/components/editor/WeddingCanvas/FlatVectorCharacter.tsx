@@ -2,13 +2,16 @@ import { useId } from 'react'
 import type { BrideCharacter as BrideData, GroomCharacter as GroomData } from '../../../types/character'
 import { BrideCharacter } from './characters/BrideCharacter'
 import { GroomCharacter } from './characters/GroomCharacter'
-import { getCharacterMetrics, getGroundedScaleTransform } from './characters/geometry'
+import { getCharacterMetrics } from './characters/geometry'
 import { resolveBrideProps, resolveGroomProps } from './characters/resolveCharacter'
 import type { FlatVectorCharacterProps } from './characters/types'
 
 export type { FlatVectorCharacterProps } from './characters/types'
 
 const PORTRAIT_VIEW_BOX = '-62 -168 124 148'
+const CHARACTER_VIEW_BOX = '-62 -180 124 180' // Ajusta al alto/ancho real de tus capas
+const BASE_HEIGHT_CM = 170 // Altura de referencia (escala 1:1)
+const GLOBAL_SCALE = 1.55 // <-- 1.0 = normal, 1.25 = 25% más grande, 1.5 = 50% más grande
 
 export default function FlatVectorCharacter({
   character,
@@ -58,20 +61,36 @@ export default function FlatVectorCharacter({
     return (
       <svg
         viewBox={PORTRAIT_VIEW_BOX}
+        preserveAspectRatio="xMidYMid meet"
         className={className || undefined}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        width="500"
-        height="500"
+        width="124"
+        height="148"
       >
         <g id={`portrait-${uid}`}>{artwork}</g>
       </svg>
     )
   }
 
+  // Escala proporcional según heightCm + escala global, manteniendo los pies en y = 0
+  const scale = (heightCm / BASE_HEIGHT_CM) * GLOBAL_SCALE
+  const boxW = 124 * scale
+  const boxH = 180 * scale
+
   return (
-    <g className={poseClass || undefined} id={`char-${uid}`}>
-      <g transform={getGroundedScaleTransform(heightCm)}>{artwork}</g>
-    </g>
+    <svg
+      id={`char-${uid}`}
+      className={poseClass || undefined}
+      viewBox={CHARACTER_VIEW_BOX}
+      x={-boxW / 2}
+      y={-boxH}
+      width={boxW}
+      height={boxH}
+      preserveAspectRatio="xMidYMax meet"
+      overflow="visible"
+    >
+      {artwork}
+    </svg>
   )
 }
