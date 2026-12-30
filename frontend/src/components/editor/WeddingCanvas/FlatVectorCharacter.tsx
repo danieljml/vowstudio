@@ -9,10 +9,10 @@ import type { FlatVectorCharacterProps } from './characters/types'
 export type { FlatVectorCharacterProps } from './characters/types'
 
 const PORTRAIT_VIEW_BOX = '-62 -168 124 148'
-const CHARACTER_VIEW_BOX = '-62 -180 124 180' // Ajusta al alto/ancho real de tus capas
-const BASE_HEIGHT_CM = 170 // Altura de referencia (escala 1:1)
-const GLOBAL_SCALE = 1.55 // <-- 1.0 = normal, 1.25 = 25% más grande, 1.5 = 50% más grande
-
+const CHARACTER_VIEW_BOX = '-62 -180 124 180'
+const BASE_HEIGHT_CM = 170
+const GLOBAL_SCALE = 1.55
+const GROOM_SCALE_FIX = 1.94 // <-- Ajusta solo este número (1.2, 1.25, 1.3...) hasta igualarlo con la novia
 export default function FlatVectorCharacter({
   character,
   gender = 'female',
@@ -74,7 +74,8 @@ export default function FlatVectorCharacter({
   }
 
   // Escala proporcional según heightCm + escala global, manteniendo los pies en y = 0
-  const scale = (heightCm / BASE_HEIGHT_CM) * GLOBAL_SCALE
+  const genderScale = gender === 'male' ? GROOM_SCALE_FIX : 1
+  const scale = (heightCm / BASE_HEIGHT_CM) * GLOBAL_SCALE * genderScale
   const boxW = 124 * scale
   const boxH = 180 * scale
 

@@ -234,8 +234,9 @@ export default function FlatVectorScene({
       )}
 
       {/* PAREJA PERFECTAMENTE CENTRADA LADO A LADO */}
-      <g transform="translate(400, 252)">
-        <ellipse cx="0" cy="154" rx="126" ry="11" fill="#0f172a" opacity="0.14" />
+      <g transform="translate(400, 406)">
+        <ellipse cx="0" cy="0" rx="126" ry="11" fill="#0f172a" opacity="0.14" />
+
         <g transform={`translate(${brideX}, 0) rotate(${brideRot}) scale(0.98)`}>
           <FlatVectorCharacter
             character={bride}
@@ -245,7 +246,8 @@ export default function FlatVectorScene({
             {...brideOverrides}
           />
         </g>
-        <g transform={`translate(${groomX}, 0) rotate(${groomRot}) scale(0.98)`}>
+
+        <g transform={`translate(${groomX}, 45) rotate(${groomRot}) scale(0.98)`}>
           <FlatVectorCharacter
             character={groom}
             gender="male"
@@ -254,11 +256,12 @@ export default function FlatVectorScene({
             {...groomOverrides}
           />
         </g>
+
         {showHearts && (
           <g>
             {[
-              { x: -12, y: -118, s: 0.95, d: '0s', c: '#E11D48' },
-              { x: 6, y: -138, s: 0.68, d: '1.1s', c: '#F472B6' },
+              { x: -12, y: -272, s: 0.95, d: '0s', c: '#E11D48' },
+              { x: 6, y: -292, s: 0.68, d: '1.1s', c: '#F472B6' },
             ].map((h, i) => (
               <g key={i} className="vs-heart-float" style={{ animationDelay: h.d }}>
                 <path

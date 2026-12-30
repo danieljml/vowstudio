@@ -1,4 +1,4 @@
-﻿import { BrideBodyType } from '../../../../types/character'
+﻿import { BodyType } from '../../../../types/character'
 import { getBrideBodyStyle } from './bride/body'
 import { getBrideHairStyle } from './bride/hair'
 import { CharacterFace } from './shared/CharacterFace'
@@ -11,7 +11,7 @@ interface BrideCharacterProps {
   extendInnerArm: boolean
 }
 
-const BODY_SCALE: Record<BrideBodyType, number> = {
+const BODY_SCALE: Record<BodyType, number> = {
   slim: 0.95,
   normal: 1.0,
   chubby: 1.08,
@@ -33,7 +33,7 @@ export function BrideCharacter({ appearance, metrics }: BrideCharacterProps) {
         skinColor={appearance.skinColor}
         cheekRx={cheekRx}
       />
-      <BrideHair hair={appearance.hairColor} cheekRx={cheekRx} />
+      <BrideHair hairColor={appearance.hairColor} cheekRx={cheekRx} />
     </g>
   )
 }
