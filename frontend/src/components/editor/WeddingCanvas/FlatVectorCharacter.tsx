@@ -12,7 +12,7 @@ const PORTRAIT_VIEW_BOX = '-62 -168 124 148'
 const CHARACTER_VIEW_BOX = '-62 -180 124 180'
 const BASE_HEIGHT_CM = 170
 const GLOBAL_SCALE = 1.55
-const GROOM_SCALE_FIX = 1.94 // <-- Ajusta solo este número (1.2, 1.25, 1.3...) hasta igualarlo con la novia
+const GROOM_SCALE_FIX = 1.9 // <-- Ajusta solo este número (1.2, 1.25, 1.3...) hasta igualarlo con la novia
 export default function FlatVectorCharacter({
   character,
   gender = 'female',
