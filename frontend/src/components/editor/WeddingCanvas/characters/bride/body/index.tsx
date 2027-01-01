@@ -4,7 +4,7 @@ import { NormalBody } from './NormalBody'
 
 export interface BrideBodyProps {
   appearance: ResolvedBrideAppearance
-  shoulderW?: number
+  shoulderw?: number
 }
 
 export const BRIDE_BODY_STYLES: Record<string, ComponentType<BrideBodyProps>> = {

@@ -6,7 +6,7 @@ export type CharacterBuild = 'slim' | 'regular' | 'robusto' | 'gordito' | (strin
 export { DEFAULT_HAIR_HIGHLIGHT } from './defaults'
 
 export interface CharacterMetrics {
-  shoulderW: number
+  shoulderw: number
   cheekRx: number
   skirtW: number
 }

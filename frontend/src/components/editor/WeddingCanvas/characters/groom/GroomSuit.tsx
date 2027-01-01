@@ -2,13 +2,13 @@ import type { ResolvedGroomAppearance } from '../types'
 
 interface GroomSuitProps {
   appearance: ResolvedGroomAppearance
-  shoulderW: number
+  shoulderw: number
   extendInnerArm: boolean
 }
 
 const SHIRT_BUTTON_Y = [-24, -10, 4, 18]
 
-export function GroomSuit({ appearance, shoulderW, extendInnerArm }: GroomSuitProps) {
+export function GroomSuit({ appearance, shoulderw, extendInnerArm }: GroomSuitProps) {
   const {
     skinColor,
     suitColor,
@@ -31,25 +31,25 @@ export function GroomSuit({ appearance, shoulderW, extendInnerArm }: GroomSuitPr
 
       {extendInnerArm ? (
         <g>
-          <path d={`M${-shoulderW + 4} -36 L-50 22`} stroke={suitColor} strokeWidth="18" strokeLinecap="round" />
+          <path d={`M${-shoulderw + 4} -36 L-50 22`} stroke={suitColor} strokeWidth="18" strokeLinecap="round" />
           <circle cx="-50" cy="24" r="7" fill={skinColor} />
         </g>
       ) : (
         <g>
-          <rect x={-shoulderW - 12} y="-42" width="18" height="84" rx="9" fill={suitColor} />
-          <rect x={-shoulderW - 10} y="36" width="14" height="6" rx="3" fill={shirtColor} />
-          <circle cx={-shoulderW - 3} cy="48" r="7" fill={skinColor} />
+          <rect x={-shoulderw - 12} y="-42" width="18" height="84" rx="9" fill={suitColor} />
+          <rect x={-shoulderw - 10} y="36" width="14" height="6" rx="3" fill={shirtColor} />
+          <circle cx={-shoulderw - 3} cy="48" r="7" fill={skinColor} />
         </g>
       )}
 
       <g>
-        <rect x={shoulderW - 6} y="-42" width="18" height="84" rx="9" fill={suitColor} />
-        <rect x={shoulderW - 4} y="36" width="14" height="6" rx="3" fill={shirtColor} />
-        <circle cx={shoulderW + 3} cy="48" r="7" fill={skinColor} />
+        <rect x={shoulderw - 6} y="-42" width="18" height="84" rx="9" fill={suitColor} />
+        <rect x={shoulderw - 4} y="36" width="14" height="6" rx="3" fill={shirtColor} />
+        <circle cx={shoulderw + 3} cy="48" r="7" fill={skinColor} />
       </g>
 
-      <path d={`M${-shoulderW} -46 L${shoulderW} -46 L${shoulderW - 5} 74 L${-shoulderW + 5} 74 Z`} fill={suitColor} />
-      <rect x={-shoulderW + 4} y="-48" width={shoulderW * 2 - 8} height="16" rx="8" fill={suitColor} />
+      <path d={`M${-shoulderw} -46 L${shoulderw} -46 L${shoulderw - 5} 74 L${-shoulderw + 5} 74 Z`} fill={suitColor} />
+      <rect x={-shoulderw + 4} y="-48" width={shoulderw * 2 - 8} height="16" rx="8" fill={suitColor} />
       <path d="M-16 -46 L16 -46 L11 32 L-11 32 Z" fill={shirtColor} />
       <line x1="-6" y1="-34" x2="-6" y2="28" stroke={shirtSeamColor} strokeWidth="1.4" />
       <line x1="6" y1="-34" x2="6" y2="28" stroke={shirtSeamColor} strokeWidth="1.4" />

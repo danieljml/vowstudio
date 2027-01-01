@@ -8,11 +8,35 @@ import type { FlatVectorCharacterProps } from './characters/types'
 
 export type { FlatVectorCharacterProps } from './characters/types'
 
-const PORTRAIT_VIEW_BOX = '-62 -168 124 148'
-const CHARACTER_VIEW_BOX = '-62 -180 124 180'
-const BASE_HEIGHT_CM = 170
-const GLOBAL_SCALE = 1.55
-const GROOM_SCALE_FIX = 1.9 // <-- Ajusta solo este número (1.2, 1.25, 1.3...) hasta igualarlo con la novia
+/**
+ * Configuración global del lienzo y ajustes finos por personaje.
+ * Modifica solo estos valores para alinear a la pareja en la escena.
+ */
+const CANVAS = {
+  size: 500, // Base del SVG en píxeles (500x500)
+  baseHeightCm: 170, // Altura de referencia para el escalado proporcional
+  globalScale: 0.55, // Escala general en la escena (sube/baja ambos personajes a la vez)
+  portraitSize: {
+    width: 124,
+    height: 148,
+  },
+} as const
+
+const CHARACTER_CONFIG = {
+  female: {
+    viewBox: '-62 -180 124 180',
+    portraitViewBox: '-62 -168 124 148',
+    scaleFix: 1.0, // Multiplica la escala solo de la novia
+    yOffset: 0, // Negativo = sube | Positivo = baja
+  },
+  male: {
+    viewBox: '0 0 132.292 132.292',
+    portraitViewBox: '0 0 132.292 132.292',
+    scaleFix: 1.15, // Multiplica la escala solo del novio
+    yOffset: -36, // Negativo = sube | Positivo = baja
+  },
+} as const
+
 export default function FlatVectorCharacter({
   character,
   gender = 'female',
@@ -23,71 +47,70 @@ export default function FlatVectorCharacter({
   ...overrides
 }: FlatVectorCharacterProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const isMale = gender === 'male'
+  const config = CHARACTER_CONFIG[isMale ? 'male' : 'female']
   const shouldExtendInnerArm = !portraitOnly && extendInnerArm
 
-  const resolveArtwork = () => {
-    if (gender === 'male') {
-      const appearance = resolveGroomProps(overrides, character as GroomData | undefined)
-      return {
-        heightCm: appearance.heightCm,
-        artwork: (
-          <GroomCharacter
-            appearance={appearance}
-            metrics={getCharacterMetrics(appearance.build)}
-            uid={uid}
-            extendInnerArm={shouldExtendInnerArm}
-          />
-        ),
-      }
-    }
+  const { heightCm, artwork } = isMale
+    ? (() => {
+        const appearance = resolveGroomProps(overrides, character as GroomData | undefined)
+        return {
+          heightCm: appearance.heightCm,
+          artwork: (
+            <GroomCharacter
+              appearance={appearance}
+              metrics={getCharacterMetrics(appearance.build)}
+              uid={uid}
+              extendInnerArm={shouldExtendInnerArm}
+            />
+          ),
+        }
+      })()
+    : (() => {
+        const appearance = resolveBrideProps(overrides, character as BrideData | undefined)
+        return {
+          heightCm: appearance.heightCm,
+          artwork: (
+            <BrideCharacter
+              appearance={appearance}
+              metrics={getCharacterMetrics(appearance.build)}
+              uid={uid}
+              extendInnerArm={shouldExtendInnerArm}
+            />
+          ),
+        }
+      })()
 
-    const appearance = resolveBrideProps(overrides, character as BrideData | undefined)
-    return {
-      heightCm: appearance.heightCm,
-      artwork: (
-        <BrideCharacter
-          appearance={appearance}
-          metrics={getCharacterMetrics(appearance.build)}
-          uid={uid}
-          extendInnerArm={shouldExtendInnerArm}
-        />
-      ),
-    }
-  }
-
-  const { heightCm, artwork } = resolveArtwork()
-
+  // Modo miniatura / retrato (Base rápida)
   if (portraitOnly) {
     return (
       <svg
-        viewBox={PORTRAIT_VIEW_BOX}
+        viewBox={config.portraitViewBox}
         preserveAspectRatio="xMidYMid meet"
         className={className || undefined}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        width="124"
-        height="148"
+        width={CANVAS.portraitSize.width}
+        height={CANVAS.portraitSize.height}
       >
         <g id={`portrait-${uid}`}>{artwork}</g>
       </svg>
     )
   }
 
-  // Escala proporcional según heightCm + escala global, manteniendo los pies en y = 0
-  const genderScale = gender === 'male' ? GROOM_SCALE_FIX : 1
-  const scale = (heightCm / BASE_HEIGHT_CM) * GLOBAL_SCALE * genderScale
-  const boxW = 124 * scale
-  const boxH = 180 * scale
+  // Modo escena completa
+  const scale = (heightCm / CANVAS.baseHeightCm) * CANVAS.globalScale * config.scaleFix
+  const boxSize = CANVAS.size * scale
 
   return (
     <svg
       id={`char-${uid}`}
       className={poseClass || undefined}
-      viewBox={CHARACTER_VIEW_BOX}
-      x={-boxW / 2}
-      y={-boxH}
-      width={boxW}
-      height={boxH}
+      viewBox={config.viewBox}
+      x={-boxSize / 2}
+      y={-boxSize + config.yOffset}
+      width={boxSize}
+      height={boxSize}
       preserveAspectRatio="xMidYMax meet"
       overflow="visible"
     >

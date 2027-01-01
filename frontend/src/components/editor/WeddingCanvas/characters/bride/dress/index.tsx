@@ -4,7 +4,7 @@ import { MermaidDress } from './MermaidDress.'
 
 export interface BrideDressProps {
   appearance: ResolvedBrideAppearance
-  shoulderW?: number
+  shoulderw?: number
   extendInnerArm?: boolean
 }
 

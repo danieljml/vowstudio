@@ -3,13 +3,13 @@ import { ResolvedBrideAppearance } from '../../types'
 
 interface MermaidDressProps {
   appearance: ResolvedBrideAppearance
-  shoulderW?: number
+  shoulderw?: number
   extendInnerArm?: boolean
 }
 
-export function MermaidDress({ appearance, shoulderW = 26 }: MermaidDressProps) {
+export function MermaidDress({ appearance, shoulderw = 26 }: MermaidDressProps) {
   const BASE_SHOULDER_W = 26
-  const scaleX = shoulderW / BASE_SHOULDER_W
+  const scaleX = shoulderw / BASE_SHOULDER_W
 
   return (
     <g

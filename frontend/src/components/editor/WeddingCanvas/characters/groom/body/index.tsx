@@ -4,13 +4,17 @@ import { NormalBody } from './NormalBody'
 
 export interface GroomBodyProps {
   appearance: ResolvedGroomAppearance
-  shoulderW?: number
+  shoulderw?: number
 }
 
+const NormalBodyAdapter: ComponentType<GroomBodyProps> = ({ appearance }) => (
+  <NormalBody skinColor={appearance.skinColor} />
+)
+
 export const GROOM_BODY_STYLES: Record<string, ComponentType<GroomBodyProps>> = {
-  normal: NormalBody,
+  normal: NormalBodyAdapter,
 }
 
 export function getGroomBodyStyle(body: string): ComponentType<GroomBodyProps> {
-  return GROOM_BODY_STYLES[body] ?? NormalBody
+  return GROOM_BODY_STYLES[body] ?? NormalBodyAdapter
 }

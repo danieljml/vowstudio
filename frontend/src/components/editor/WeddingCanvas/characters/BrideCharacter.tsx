@@ -18,13 +18,13 @@ const BODY_SCALE: Record<BodyType, number> = {
 }
 
 export function BrideCharacter({ appearance, metrics }: BrideCharacterProps) {
-  const { cheekRx, shoulderW } = metrics
+  const { cheekRx, shoulderw } = metrics
   const BrideHair = getBrideHairStyle(appearance.hairStyle)
   const BrideBody = getBrideBodyStyle(appearance.body)
 
   return (
     <g>
-      <BrideBody appearance={appearance} shoulderW={shoulderW} />
+      <BrideBody appearance={appearance} shoulderw={shoulderw} />
       <CharacterFace
         gender="female"
         hairColor={appearance.hairColor}

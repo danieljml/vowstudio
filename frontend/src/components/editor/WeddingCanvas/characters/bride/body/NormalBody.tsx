@@ -3,7 +3,7 @@ import type { ResolvedBrideAppearance } from '../../types'
 
 interface BrideBodyProps {
   appearance: ResolvedBrideAppearance
-  shoulderW?: number
+  shoulderw?: number
 }
 
 export function NormalBody({ appearance }: BrideBodyProps) {
